@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: syb-gateway
+  main:
+    web-application-type: none
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:db/V2__insert_test_data.sql
+  # 注意：生产环境建议为统计批处理任务配置独立数据源
+  # 避免与网关主链路共享连接池，防止凌晨批处理挤占主链路连接
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/mandydb?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: mandy
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      # 建议主链路连接池 >= 10，统计任务使用独立连接池
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.syb.gateway.model
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    com.syb.gateway: info

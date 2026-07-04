@@ -55,3 +55,4 @@ Desktop.ini
 
 # Env / secrets
 *.env
+.qoder
