@@ -1,0 +1,57 @@
+# Maven
+target/
+
+# Java
+*.class
+*.ct
+*.ctxt
+*.javac
+hs_err_pid*
+replay_pid*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.swp
+*.swo
+*~
+*.bak
+
+# Archives (keep Maven wrapper jars)
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+!mvnw*.jar
+!.mvn/**/*.jar
+
+# Env / secrets
+*.env
